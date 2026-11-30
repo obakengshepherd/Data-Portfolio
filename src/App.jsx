@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -18,6 +19,19 @@ function App() {
   const project = projectRoute
     ? projects.find((item) => item.slug === projectRoute[1])
     : null;
+
+  useEffect(() => {
+    if (window.location.hash !== "#projects") return undefined;
+
+    const frameId = window.requestAnimationFrame(() => {
+      document.getElementById("projects")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
 
   return (
     <div className="page-shell">

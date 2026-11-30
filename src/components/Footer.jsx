@@ -23,7 +23,11 @@ function Footer() {
             <Globe size={16} strokeWidth={2} />
             <span>GitHub</span>
           </a>
-          <a href="/resume.pdf" target="_blank" rel="noreferrer">
+          <a
+            href="/Tsaagane_Obakeng_Shepherd - resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
             <FileText size={16} strokeWidth={2} />
             <span>Resume</span>
           </a>

@@ -6,7 +6,11 @@ function Projects() {
       <div className="container">
         <div className="section-heading centered">
           <p className="eyebrow">Projects</p>
-          <h2>Selected Case Studies</h2>
+          <h2>Selected Projects &amp; Engineering Initiatives</h2>
+          <p className="projects-intro">
+            Practical projects exploring financial data platforms, trusted
+            data, executive analytics and repeatable reporting solutions.
+          </p>
         </div>
 
         <div className="projects-grid">
@@ -16,14 +20,32 @@ function Projects() {
                 className={`project-visual project-${project.accent}`}
                 aria-hidden="true"
               >
-                <span>Analytics</span>
+                <span>{project.cardLabel}</span>
               </div>
               <div className="project-body">
-                <span className="badge">Case Study</span>
+                <div className="project-card-topline">
+                  <span className="project-number">Project {project.number}</span>
+                  <span
+                    className={`project-status status-${project.status.state.replace(/\s+/g, "-")}`}
+                  >
+                    {project.status.label}
+                  </span>
+                </div>
+                <p className="project-category">{project.category}</p>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+                <dl className="project-card-details">
+                  <div>
+                    <dt>Current stage</dt>
+                    <dd>{project.stage}</dd>
+                  </div>
+                  <div>
+                    <dt>Next milestone</dt>
+                    <dd>{project.nextMilestone}</dd>
+                  </div>
+                </dl>
                 <a href={`/projects/${project.slug}`} className="text-link">
-                  View Case Study
+                  Explore Project
                 </a>
               </div>
             </article>

@@ -66,7 +66,7 @@ function Header({ isCaseStudy = false }) {
           {!isCaseStudy && (
             <a
               className="button button-small button-ghost menu-resume"
-              href="/resume.pdf"
+              href="/Tsaagane_Obakeng_Shepherd - resume.pdf"
               target="_blank"
               rel="noreferrer"
               onClick={closeMenu}

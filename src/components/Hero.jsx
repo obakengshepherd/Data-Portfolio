@@ -8,14 +8,22 @@ function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">Data Analyst | Research & Insights</p>
-          <h1>Turning operational complexity into clear business decisions.</h1>
+          <h1>
+            Turning complex information into clearer business understanding.
+          </h1>
           <p className="value-proposition">
-            “I turn complex operational and customer data into clear
-            recommendations that drive decisions — combining analytical rigour
-            with production-grade systems thinking.”
+            “I combine a foundation in software development with practical
+            experience in analytics, research and insights. My focus is
+            understanding business problems, investigating data, and
+            communicating findings in ways that support informed decisions.”
           </p>
           <p className="current-role">
-            Currently: Data Analytics Intern – Research & Insight at FNB
+            Currently: Data Analytics Intern – Research & Insight, First
+            National Bank (FNB)
+          </p>
+          <p className="current-role">
+            Professional interests: Data Analytics · Research & Insights ·
+            Business Intelligence · FinTech · Data Engineering
           </p>
 
           <div className="cta-row">
@@ -25,7 +33,7 @@ function Hero() {
             </a>
             <a
               className="button button-secondary"
-              href="/resume.pdf"
+              href="/Tsaagane_Obakeng_Shepherd - resume.pdf"
               target="_blank"
               rel="noreferrer"
             >

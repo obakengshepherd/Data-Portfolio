@@ -17,18 +17,24 @@ function ProjectCaseStudy({ project }) {
   const sections = [
     { title: "Project context", content: project.caseStudy.context },
     { title: "The challenge", content: project.caseStudy.challenge },
-    { title: "Approach", content: project.caseStudy.approach },
-    { title: "Illustrative outcome", content: project.caseStudy.outcome },
+    { title: "Engineering approach", content: project.caseStudy.approach },
+    { title: "Intended end state", content: project.caseStudy.targetEndState },
+    {
+      title: "Technology direction & methods",
+      content: project.caseStudy.technicalDirection,
+    },
   ];
 
   return (
     <article className="case-study-page">
       <section className="case-study-intro">
         <div className="container">
-          <a className="case-study-back" href="/#projects">
-            <ArrowLeft size={17} strokeWidth={2} />
-            All projects
-          </a>
+          <nav className="case-study-breadcrumb" aria-label="Breadcrumb">
+            <a className="case-study-back" href="/#projects">
+              <ArrowLeft size={17} strokeWidth={2} />
+              All projects
+            </a>
+          </nav>
           <p className="eyebrow">Case study / {project.category}</p>
           <h1>{project.title}</h1>
           <p className="case-study-lede">{project.description}</p>
@@ -37,19 +43,25 @@ function ProjectCaseStudy({ project }) {
             aria-label={`${project.category} project banner`}
             role="img"
           >
-            <span>{project.category}</span>
+            <span>
+              Project {project.number} / {project.category}
+            </span>
           </div>
           <div className="case-study-meta">
             <span>
-              Format <strong>Project preview</strong>
+              Project <strong>{project.number}</strong>
             </span>
             <span>
-              Focus <strong>{project.category}</strong>
+              Status <strong>{project.status.label}</strong>
             </span>
             <span>
-              Status <strong>Placeholder content</strong>
+              Current stage <strong>{project.stage}</strong>
+            </span>
+            <span>
+              Next milestone <strong>{project.nextMilestone}</strong>
             </span>
           </div>
+          <p className="case-study-status-note">{project.status.detail}</p>
         </div>
       </section>
 
@@ -62,23 +74,78 @@ function ProjectCaseStudy({ project }) {
               <p>{section.content}</p>
             </section>
           ))}
+          <section className="case-study-section">
+            <p className="eyebrow">06</p>
+            <h2>Intended deliverables</h2>
+            <ul className="case-study-deliverables">
+              {project.caseStudy.deliverables.map((deliverable) => (
+                <li key={deliverable}>{deliverable}</li>
+              ))}
+            </ul>
+          </section>
         </div>
 
         <aside className="case-study-aside">
-          <p className="eyebrow">Methods & materials</p>
-          <h2>Areas covered</h2>
+          <p className="eyebrow">Technical direction</p>
+          <h2>Tools & methods</h2>
           <ul>
             {project.caseStudy.tools.map((tool) => (
-              <li key={tool}>{tool}</li>
+              <li className="case-study-tool" key={tool.name}>
+                <span>{tool.name}</span>
+                <span
+                  className={`milestone-state state-${tool.state.toLowerCase().replace(/\s+/g, "-")}`}
+                >
+                  {tool.state}
+                </span>
+              </li>
             ))}
           </ul>
-          <p className="case-study-note">
-            This page uses illustrative placeholder copy. Project-specific
-            evidence, visuals, and results can replace it as they become
-            available.
-          </p>
+          <div className="case-study-scope">
+            <h3>Scope note</h3>
+            <p className="case-study-note">{project.caseStudy.scopeNote}</p>
+          </div>
         </aside>
       </div>
+
+      <section className="case-study-trajectory">
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">Development trajectory</p>
+            <h2>Milestones</h2>
+            <p className="case-study-trajectory-intro">
+              Accepted items describe approved foundations, not completed
+              application functionality.
+            </p>
+          </div>
+          <ol className="milestone-list">
+            {project.caseStudy.trajectory.map((milestone, index) => (
+              <li
+                className={`milestone-item milestone-${milestone.state.toLowerCase()}`}
+                key={milestone.title}
+              >
+                <span className="milestone-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="milestone-copy">
+                  <div className="milestone-heading">
+                    <h3>{milestone.title}</h3>
+                    <span
+                      className={`milestone-state state-${milestone.state.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {milestone.state}
+                    </span>
+                  </div>
+                  <p>{milestone.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="next-milestone-callout">
+            <p className="eyebrow">Next milestone</p>
+            <h3>{project.nextMilestone}</h3>
+          </div>
+        </div>
+      </section>
 
       <div className="container case-study-return">
         <a className="text-link" href="/#projects">

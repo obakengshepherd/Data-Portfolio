@@ -60,99 +60,341 @@ export const skillGroups = [
 
 export const projects = [
   {
-    slug: "customer-experience-insights",
-    title: "Customer Experience Insights",
-    category: "Customer analytics",
+    number: "01",
+    slug: "atlasbank-distributed-data-platform",
+    title: "AtlasBank Distributed Data Platform",
+    category: "Financial data engineering",
+    cardLabel: "Distributed data platform",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
+      "A synthetic transaction-processing platform designed to demonstrate reliable ingestion, validation, idempotent persistence and multi-currency reconciliation.",
     accent: "blue",
+    status: {
+      label: "Accepted",
+      state: "accepted",
+      detail:
+        "Foundation architecture and documentation are accepted; application implementation has not started.",
+    },
+    stage: "Foundation architecture & documentation",
+    nextMilestone:
+      "Application structure, configuration & database connectivity",
     caseStudy: {
       context:
-        "A placeholder study exploring how customer feedback and service interactions can be organized into a clearer view of the end-to-end experience.",
+        "AtlasBank is a synthetic financial transaction-processing demonstrator. It is intended to show how records move through ingestion, validation, persistence and reconciliation while preserving traceable processing outcomes.",
       challenge:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. The analysis begins by defining the experience question, identifying useful customer signals, and separating recurring friction from isolated feedback.",
+        "Transaction pipelines must handle repeat submissions and invalid or conflicting data without losing the ability to explain what happened. Reconciliation also needs to account for multiple currencies and produce outcomes that can be audited.",
       approach:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Segment the available feedback by journey stage, compare patterns across customer groups, and validate findings against service and operational indicators.",
-      outcome:
-        "Illustrative placeholder: a prioritized set of customer pain points, supporting evidence, and opportunities for follow-up research or service improvement.",
+        "The intended design is a layered monolith with an ASP.NET Core service and PostgreSQL persistence. Processing will make validation explicit, use idempotent writes, distinguish duplicates, conflicts and rejections, and retain outcomes for reconciliation and audit review.",
+      targetEndState:
+        "A reproducible transaction-processing platform that demonstrates how synthetic financial records move through the complete processing lifecycle, with explainable and traceable outcomes.",
+      technicalDirection:
+        "The proposed implementation uses a layered C# / .NET 10 LTS application. The technologies below describe the intended direction, not completed implementation.",
       tools: [
-        "Customer feedback",
-        "Journey analysis",
-        "Segmentation",
-        "Insight reporting",
+        { name: "Layered monolith architecture", state: "Planned" },
+        { name: "C# / .NET 10 LTS", state: "Planned" },
+        { name: "ASP.NET Core", state: "Planned" },
+        { name: "PostgreSQL", state: "Planned" },
+        { name: "Npgsql", state: "Planned" },
+        { name: "Dapper", state: "Planned" },
+        { name: "xUnit", state: "Planned" },
+        { name: "Docker Compose", state: "Planned" },
+        { name: "Idempotent persistence & exception handling", state: "Planned" },
+        { name: "Multi-currency reconciliation", state: "Planned" },
       ],
+      deliverables: [
+        "Transaction ingestion and validation workflow",
+        "Idempotent persistence with duplicate, conflict and rejection outcomes",
+        "Multi-currency reconciliation and reporting",
+        "Automated tests, audit evidence and implementation documentation",
+      ],
+      trajectory: [
+        {
+          title: "Foundation architecture and documentation",
+          detail:
+            "The initial architecture and project documentation are accepted.",
+          state: "Accepted",
+        },
+        {
+          title:
+            "Application structure, configuration and database connectivity",
+          detail:
+            "Set up the application foundation and verify database connectivity.",
+          state: "Next",
+        },
+        {
+          title: "Transaction ingestion and validation",
+          detail: "Implement the transaction intake and validation flow.",
+          state: "Planned",
+        },
+        {
+          title: "Idempotent persistence and exception handling",
+          detail:
+            "Handle duplicate, conflicting and rejected transactions explicitly.",
+          state: "Planned",
+        },
+        {
+          title: "Multi-currency reconciliation and reporting",
+          detail:
+            "Reconcile supported currencies and present processing outcomes.",
+          state: "Planned",
+        },
+        {
+          title: "Automated testing and audit evidence",
+          detail:
+            "Verify behavior and document the demonstrator's evidence and limits.",
+          state: "Planned",
+        },
+      ],
+      scopeNote:
+        "Uses synthetic financial data. This is an engineering demonstrator, not a production banking platform.",
     },
   },
   {
-    slug: "operational-performance-dashboard",
-    title: "Operational Performance Dashboard",
-    category: "Operations & reporting",
+    number: "02",
+    slug: "sentinel-trusted-risk-compliance-data-platform",
+    title: "Sentinel Trusted Risk & Compliance Data Platform",
+    category: "Data governance & risk",
+    cardLabel: "Trusted risk & compliance data",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
+      "A synthetic, traceable workflow for data provenance, quality, governance, risk indicators, alerts, investigations and outcomes.",
     accent: "teal",
+    status: {
+      label: "Accepted",
+      state: "accepted",
+      detail:
+        "Foundation architecture and documentation are accepted; database and domain implementation has not started.",
+    },
+    stage: "Foundation architecture & documentation",
+    nextMilestone: "Database and domain implementation",
     caseStudy: {
       context:
-        "A placeholder dashboard project focused on making operational performance easier to monitor and discuss across teams.",
+        "Sentinel is a synthetic risk and compliance data platform intended to make the history of a record reconstructable, from its origin and validation through risk identification, investigation and outcome.",
       challenge:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Performance measures can be spread across reports, use inconsistent definitions, or arrive too late to guide routine decisions.",
+        "Trustworthy risk workflows need evidence of where data came from, how it was checked, and how a concern was handled. Risk indicators, alerts, investigations and outcomes are distinct concepts and should not be collapsed into one status.",
       approach:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Define a concise KPI set, establish consistent time periods and comparisons, then structure the reporting view around the decisions stakeholders need to make.",
-      outcome:
-        "Illustrative placeholder: a shared performance view with clearer trends, exceptions, and prompts for operational follow-up.",
+        "The intended modular architecture uses SQL Server 2022 and separates provenance, lineage, quality and governance controls from risk indicators, alerts, investigations and their outcomes. Audit history will support reconstruction of the workflow.",
+      targetEndState:
+        "A demonstrator in which the origin, validation, risk identification, investigation and final outcome for a synthetic record can be traced and reviewed.",
+      technicalDirection:
+        "The proposed direction is a modular application backed by SQL Server 2022. These technologies and modules are planned; no implementation is claimed.",
       tools: [
-        "KPI design",
-        "Performance tracking",
-        "Dashboard layout",
-        "Stakeholder reporting",
+        { name: "Modular architecture", state: "Planned" },
+        { name: "SQL Server 2022", state: "Planned" },
+        { name: "Data provenance & lineage", state: "Planned" },
+        { name: "Quality & governance controls", state: "Planned" },
+        { name: "Risk indicators", state: "Planned" },
+        { name: "Alerts & investigations", state: "Planned" },
+        { name: "Outcomes & audit history", state: "Planned" },
       ],
+      deliverables: [
+        "Data ingestion, validation and provenance records",
+        "Lineage, quality and governance controls",
+        "Distinct risk indicators, alerts and investigations",
+        "Recorded outcomes, audit history and verification",
+      ],
+      trajectory: [
+        {
+          title: "Foundation architecture and documentation",
+          detail:
+            "The initial architecture and project documentation are accepted.",
+          state: "Accepted",
+        },
+        {
+          title: "Database and domain implementation",
+          detail: "Establish the data model and core domain concepts.",
+          state: "Next",
+        },
+        {
+          title: "Data ingestion, validation and provenance",
+          detail:
+            "Capture synthetic data with its source and validation history.",
+          state: "Planned",
+        },
+        {
+          title: "Lineage, quality and governance controls",
+          detail:
+            "Make record movement, quality checks and governance visible.",
+          state: "Planned",
+        },
+        {
+          title: "Risk indicators, alerts and investigations",
+          detail:
+            "Represent indicators, alerts and investigations as separate stages.",
+          state: "Planned",
+        },
+        {
+          title: "Outcomes, audit history and verification",
+          detail:
+            "Record final outcomes and verify that the history is reconstructable.",
+          state: "Planned",
+        },
+      ],
+      scopeNote:
+        "Uses synthetic data and demonstrative workflows. It does not claim regulatory certification, production fraud-detection accuracy or production deployment.",
     },
   },
   {
-    slug: "risk-and-trend-review",
-    title: "Risk and Trend Review",
-    category: "Risk & trend analysis",
+    number: "03",
+    slug: "fintech-executive-analytics-studio",
+    title: "FinTech Executive Analytics Studio",
+    category: "Payments analytics & decision support",
+    cardLabel: "Executive payment analytics",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
+      "A payment-focused analytics workflow moving from business questions and KPI definitions to validated data, SQL analysis and executive recommendations.",
     accent: "navy",
+    status: {
+      label: "Accepted",
+      state: "accepted",
+      detail:
+        "Business rules, KPI baseline and synthetic dataset specification are accepted; generator implementation has not started.",
+    },
+    stage: "Business rules & dataset specification accepted",
+    nextMilestone: "Synthetic payment dataset generator",
     caseStudy: {
       context:
-        "A placeholder analytical review for examining changes in risk indicators and identifying patterns that may need closer attention.",
+        "This project demonstrates an evidence-led path from payment business questions to reliable measurements, findings and management recommendations, using synthetic payment data.",
       challenge:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A single-period snapshot can hide meaningful movement, while noisy variation can be mistaken for a lasting signal.",
+        "Executive analysis is only useful when business rules and KPI definitions are clear, generated data is validated, and findings can be traced back to the underlying measures. Synthetic results must also be kept distinct from real company performance.",
       approach:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Check data consistency, compare indicators over time, investigate unusual movements, and document assumptions before interpreting the trends.",
-      outcome:
-        "Illustrative placeholder: a concise trend summary that distinguishes observed movement from areas requiring further validation.",
+        "The accepted starting point is a business-rules and KPI baseline plus a synthetic dataset specification. The next milestone is a configurable Python standard-library generator with a default target of 20,000 payment attempts and automated validation tests. SQL analysis and Power BI visualisation follow in later stages.",
+      targetEndState:
+        "An evidence-led workflow that transforms synthetic payment data into validated business measurements, interpreted findings and practical management recommendations.",
+      technicalDirection:
+        "The initial generator is planned in Python using the standard library, with configurable seed, attempts, retries, statuses and timestamps plus automated validation tests. SQL Server, SQL analysis and Power BI are later-stage plans, not part of the initial generator.",
       tools: [
-        "Trend review",
-        "Data validation",
-        "Comparative analysis",
-        "Risk indicators",
+        { name: "Python standard library (generator)", state: "Next" },
+        {
+          name: "Configurable seed, attempts, retries, statuses & timestamps",
+          state: "Next",
+        },
+        { name: "Automated validation tests", state: "Next" },
+        { name: "Data validation & reconciliation", state: "Planned" },
+        { name: "SQL Server & SQL analysis", state: "Planned" },
+        { name: "Power BI visualisation", state: "Planned" },
       ],
+      deliverables: [
+        "Configurable synthetic payment-attempt dataset generator",
+        "Automated data validation and reconciliation",
+        "SQL-based analysis and KPI computation",
+        "Executive visualisation, interpretation and recommendations",
+      ],
+      trajectory: [
+        {
+          title: "Business rules and KPI baseline",
+          detail: "The initial business rules and KPI baseline are accepted.",
+          state: "Accepted",
+        },
+        {
+          title: "Synthetic payment dataset specification",
+          detail: "The dataset specification is accepted.",
+          state: "Accepted",
+        },
+        {
+          title: "Synthetic payment dataset generator",
+          detail:
+            "Build the configurable standard-library generator; the default target is 20,000 synthetic payment attempts.",
+          state: "Next",
+        },
+        {
+          title: "Data validation and reconciliation",
+          detail: "Validate generated records and reconcile payment outcomes.",
+          state: "Planned",
+        },
+        {
+          title: "SQL analysis and KPI computation",
+          detail: "Load and analyze the data to compute the defined KPIs.",
+          state: "Planned",
+        },
+        {
+          title: "Executive visualisation and recommendations",
+          detail:
+            "Present findings with context and management recommendations.",
+          state: "Planned",
+        },
+      ],
+      scopeNote:
+        "All payment records and findings are synthetic. Results do not represent actual FNB or FirstRand business performance.",
     },
   },
   {
-    slug: "process-improvement-analysis",
-    title: "Process Improvement Analysis",
-    category: "Process improvement",
+    number: "04",
+    slug: "reporting-automation-insight-service-kit",
+    title: "Reporting Automation & Insight Service Kit",
+    category: "Reporting automation & analytics",
+    cardLabel: "Local-first reporting toolkit",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
+      "A local-first toolkit concept for turning supplied datasets into cleaned outputs, documented exceptions, reconciled summaries and useful reporting.",
     accent: "slate",
+    status: {
+      label: "Accepted",
+      state: "accepted",
+      detail:
+        "Architecture and service scope are accepted; the initial cleaning demonstrator has not started.",
+    },
+    stage: "Architecture & service scope accepted",
+    nextMilestone: "Initial spreadsheet-cleaning demonstrator",
     caseStudy: {
       context:
-        "A placeholder process study examining where operational effort, delays, or repeat work may be affecting outcomes.",
+        "The Reporting Automation & Insight Service Kit is a reusable, local-first analytics toolkit concept. Its long-term service scope covers Spreadsheet Cleaning & Restructuring, Data Quality Assessment, SQL Reporting & Data Extraction, Recurring Reporting Automation, Dashboard Development and Small-scale Business Analytics.",
       challenge:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Process steps may be understood differently across teams, making bottlenecks and hand-offs difficult to compare consistently.",
+        "Routine reporting work can be difficult to repeat consistently when input checks, transformations, exceptions and reconciliations are implicit. A useful delivery should make both the cleaned result and the handling of data issues understandable.",
       approach:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Map the process stages, profile available volume and timing data, and compare patterns to identify candidate areas for deeper investigation.",
-      outcome:
-        "Illustrative placeholder: an evidence-led shortlist of improvement opportunities with practical measures for tracking future change.",
+        "Begin with a deliberately narrow synthetic CSV demonstrator: validate inputs and schema, apply explicit cleaning and transformation rules, report quality issues and exceptions, reconcile a summary, and produce a client delivery note. The broader toolkit remains a later expansion.",
+      targetEndState:
+        "A repeatable service-delivery workflow that transforms supplied datasets into cleaned outputs, documented exceptions, reconciled summaries and clear reporting deliverables.",
+      technicalDirection:
+        "The initial demonstrator is planned with Python, pandas, the standard library, pytest and CSV/Excel inspection. These are intended tools; the demonstrator is not yet implemented.",
       tools: [
-        "Process mapping",
-        "Operational analysis",
-        "Root-cause review",
-        "Recommendations",
+        { name: "Python", state: "Next" },
+        { name: "pandas", state: "Next" },
+        { name: "Python standard library", state: "Next" },
+        { name: "pytest", state: "Next" },
+        { name: "CSV / Excel inspection", state: "Next" },
+        { name: "Input and schema checks", state: "Next" },
+        { name: "Explicit cleaning & transformation", state: "Next" },
+        { name: "Quality, exceptions & reconciliation reporting", state: "Next" },
       ],
+      deliverables: [
+        "Cleaned CSV",
+        "Exceptions CSV",
+        "run_summary.json",
+        "client_report.md",
+      ],
+      trajectory: [
+        {
+          title: "Architecture and service scope",
+          detail: "The toolkit architecture and service scope are accepted.",
+          state: "Accepted",
+        },
+        {
+          title: "Initial spreadsheet-cleaning demonstrator",
+          detail:
+            "Implement the scoped synthetic CSV workflow and its initial delivery outputs.",
+          state: "Next",
+        },
+        {
+          title: "Data quality assessment and exception handling",
+          detail: "Make data-quality checks and exception handling explicit.",
+          state: "Planned",
+        },
+        {
+          title: "Reconciliation and reporting outputs",
+          detail: "Produce reconciled summaries and understandable reports.",
+          state: "Planned",
+        },
+        {
+          title: "Reusable reporting templates and automation",
+          detail:
+            "Develop repeatable templates and recurring reporting workflows.",
+          state: "Planned",
+        },
+        {
+          title: "Expansion into the broader service toolkit",
+          detail: "Expand into the wider service categories as later work.",
+          state: "Planned",
+        },
+      ],
+      scopeNote:
+        "This is a service-toolkit demonstrator. No actual clients, revenue or completed commercial engagements are claimed.",
     },
   },
 ];
@@ -188,7 +430,7 @@ export const pricingPlans = [
   {
     tier: "Starter insight sprint",
     label: "Small business / founder",
-    price: "From R2,500",
+    price: /*"From R2,500"*/ "Coming soon",
     description:
       "A focused analytics sprint for founders, solo operators, and small teams who need a quick, high-signal answer to a business question.",
     features: [
@@ -202,7 +444,7 @@ export const pricingPlans = [
   {
     tier: "Growth analytics retainer",
     label: "Serious business support",
-    price: "From R6,500 / month",
+    price: /*"From R6,500 / month"*/ "Coming soon",
     description:
       "Ongoing insight support for teams that need consistent reporting, performance monitoring, and commercial decision support.",
     features: [
@@ -216,7 +458,7 @@ export const pricingPlans = [
   {
     tier: "Commercial decision project",
     label: "Strategy & transformation",
-    price: "From R12,000",
+    price: /*"From R12,000"*/ "Coming soon",
     description:
       "A structured analysis engagement for businesses dealing with customer signals, operational complexity, or strategy-level decision pressure.",
     features: [

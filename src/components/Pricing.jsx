@@ -5,7 +5,7 @@ function Pricing() {
     <section className="content-section pricing-section" id="pricing">
       <div className="container">
         <div className="section-heading centered">
-          <p className="eyebrow">Services / Pricing</p>
+          <p className="eyebrow">Services / Pricing (coming soon)</p>
           <h2>Flexible support for both small and serious business needs.</h2>
         </div>
 
