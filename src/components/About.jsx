@@ -6,38 +6,32 @@ function About() {
       <div className="container narrow">
         <div className="section-heading">
           <p className="eyebrow">About</p>
-          <h2>Research-led analysis with practical commercial impact.</h2>
+          <h2>Software engineering grounded in data and business context.</h2>
         </div>
 
         <div className="about-grid">
           <div>
             <p>
-              I am a Data Analyst with a strong focus on research, insight
-              generation, and decision support. My work sits at the intersection
-              of data, operations, and business understanding — helping teams
-              turn raw information into actions that improve customer outcomes
-              and performance.
+              I am a software and data professional specialising in data
+              engineering, with practical interests across analytics and
+              FinTech. I build reliable data platforms and workflows that
+              improve data quality, governance, reporting and decision support.
             </p>
             <p>
-              I am currently completing a Data Analytics Intern role in Research
-              & Insight at FNB, where I am building hands-on experience in
-              analytical problem solving, operational reporting, and
-              systems-based thinking. I enjoy unpacking complex data sets to
-              uncover patterns, explain drivers, and communicate recommendations
-              clearly to stakeholders.
+              I am also completing a Data Analytics Internship in Research &
+              Insight at FNB, where I apply analytical problem solving,
+              operational reporting and research-led thinking to understand
+              business questions and communicate evidence clearly.
             </p>
           </div>
 
           <div className="about-card">
             <h3>Professional positioning</h3>
             <ul>
-              <li>Data Analyst | Research & Insights</li>
-              <li>Systems-thinking approach to business problems</li>
-              <li>Fintech and operational context</li>
-              <li>
-                Strong grounding in analytical rigour and production-grade
-                thinking
-              </li>
+              <li>Data Engineering · Analytics · FinTech</li>
+              <li>Reliable financial data workflows</li>
+              <li>Data quality and governance</li>
+              <li>Research-led decision support</li>
             </ul>
             <div className="contact-inline">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>

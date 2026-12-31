@@ -8,8 +8,11 @@ function Projects() {
           <p className="eyebrow">Projects</p>
           <h2>Selected Projects &amp; Engineering Initiatives</h2>
           <p className="projects-intro">
-            Practical projects exploring financial data platforms, trusted
-            data, executive analytics and repeatable reporting solutions.
+            FINANCIAL INTELLIGENCE ECOSYSTEM — one super nexus, four specialised
+            platforms, one coherent financial intelligence ecosystem. AtlasBank
+            and Sentinel are independently developed platforms: one for
+            financial transaction data engineering and one for trusted risk and
+            compliance information management.
           </p>
         </div>
 
@@ -39,14 +42,26 @@ function Projects() {
                     <dt>Current stage</dt>
                     <dd>{project.stage}</dd>
                   </div>
-                  <div>
-                    <dt>Next milestone</dt>
-                    <dd>{project.nextMilestone}</dd>
-                  </div>
+                  {project.nextMilestone !== "None" && (
+                    <div>
+                      <dt>Next milestone</dt>
+                      <dd>{project.nextMilestone}</dd>
+                    </div>
+                  )}
                 </dl>
                 <a href={`/projects/${project.slug}`} className="text-link">
                   Explore Project
                 </a>
+                {project.repository && (
+                  <a
+                    href={project.repository}
+                    className="text-link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View GitHub Repository
+                  </a>
+                )}
               </div>
             </article>
           ))}

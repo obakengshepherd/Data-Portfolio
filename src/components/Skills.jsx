@@ -31,7 +31,7 @@ function Skills() {
       <div className="container">
         <div className="section-heading centered">
           <p className="eyebrow">Skills</p>
-          <h2>Analytical capability across the full insight lifecycle.</h2>
+          <h2>Data, engineering and analytical capability.</h2>
         </div>
 
         <div className="skills-grid">

@@ -7,7 +7,7 @@ function Experience() {
         <div className="section-heading">
           <p className="eyebrow">Experience</p>
           <h2>
-            Hands-on work in research, insight, and business decision support.
+            Research and insight experience supporting business decisions.
           </h2>
         </div>
 
