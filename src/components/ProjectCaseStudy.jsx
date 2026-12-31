@@ -18,9 +18,9 @@ function ProjectCaseStudy({ project }) {
     { title: "Project context", content: project.caseStudy.context },
     { title: "The challenge", content: project.caseStudy.challenge },
     { title: "Engineering approach", content: project.caseStudy.approach },
-    { title: "Delivered outcome", content: project.caseStudy.targetEndState },
+    { title: "Intended end state", content: project.caseStudy.targetEndState },
     {
-      title: "Technology & methods",
+      title: "Technology direction & methods",
       content: project.caseStudy.technicalDirection,
     },
   ];
@@ -57,23 +57,11 @@ function ProjectCaseStudy({ project }) {
             <span>
               Current stage <strong>{project.stage}</strong>
             </span>
-            {project.nextMilestone !== "None" && (
-              <span>
-                Next milestone <strong>{project.nextMilestone}</strong>
-              </span>
-            )}
+            <span>
+              Next milestone <strong>{project.nextMilestone}</strong>
+            </span>
           </div>
           <p className="case-study-status-note">{project.status.detail}</p>
-          {project.repository && (
-            <a
-              className="text-link"
-              href={project.repository}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View GitHub Repository
-            </a>
-          )}
         </div>
       </section>
 
@@ -88,7 +76,7 @@ function ProjectCaseStudy({ project }) {
           ))}
           <section className="case-study-section">
             <p className="eyebrow">06</p>
-            <h2>Deliverables</h2>
+            <h2>Intended deliverables</h2>
             <ul className="case-study-deliverables">
               {project.caseStudy.deliverables.map((deliverable) => (
                 <li key={deliverable}>{deliverable}</li>
@@ -125,7 +113,8 @@ function ProjectCaseStudy({ project }) {
             <p className="eyebrow">Development trajectory</p>
             <h2>Milestones</h2>
             <p className="case-study-trajectory-intro">
-              Completed milestones show the implemented development journey.
+              Accepted items describe approved foundations, not completed
+              application functionality.
             </p>
           </div>
           <ol className="milestone-list">
@@ -151,12 +140,10 @@ function ProjectCaseStudy({ project }) {
               </li>
             ))}
           </ol>
-          {project.nextMilestone !== "None" && (
-            <div className="next-milestone-callout">
-              <p className="eyebrow">Next milestone</p>
-              <h3>{project.nextMilestone}</h3>
-            </div>
-          )}
+          <div className="next-milestone-callout">
+            <p className="eyebrow">Next milestone</p>
+            <h3>{project.nextMilestone}</h3>
+          </div>
         </div>
       </section>
 

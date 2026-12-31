@@ -7,21 +7,23 @@ function Hero() {
     <section className="hero-section" id="top">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Software &amp; Data Professional</p>
+          <p className="eyebrow">Data Analyst | Research & Insights</p>
           <h1>
-            Building reliable data platforms for financial intelligence.
+            Turning complex information into clearer business understanding.
           </h1>
           <p className="value-proposition">
-            I combine software development with analytics, data engineering and
-            research-led thinking to build dependable financial data workflows,
-            governance controls, reporting and decision support.
+            “I combine a foundation in software development with practical
+            experience in analytics, research and insights. My focus is
+            understanding business problems, investigating data, and
+            communicating findings in ways that support informed decisions.”
           </p>
           <p className="current-role">
             Currently: Data Analytics Intern – Research & Insight, First
             National Bank (FNB)
           </p>
           <p className="current-role">
-            Primary specialisation: Data Engineering · Analytics · FinTech
+            Professional interests: Data Analytics · Research & Insights ·
+            Business Intelligence · FinTech · Data Engineering
           </p>
 
           <div className="cta-row">

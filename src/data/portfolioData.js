@@ -1,6 +1,6 @@
 export const profile = {
   name: "Obakeng Shepherd Tsaagane",
-  title: "Software & Data Professional",
+  title: "Data Analyst | Research & Insights",
   location: "Pretoria, South Africa (Open to Remote)",
   email: "obaketsaagane@gmail.com",
   phone: "067 630 8354",
@@ -10,9 +10,9 @@ export const profile = {
 };
 
 export const heroStats = [
-  { label: "Primary focus", value: "Data Engineering" },
-  { label: "Domain", value: "Analytics / FinTech" },
-  { label: "Strength", value: "Reliable data platforms" },
+  { label: "Current focus", value: "Research & Insight" },
+  { label: "Domain", value: "Fintech / Operations" },
+  { label: "Strength", value: "Decision support" },
 ];
 
 export const skillGroups = [
@@ -39,11 +39,11 @@ export const skillGroups = [
   {
     title: "Programming & Automation",
     items: [
-      "C# / .NET",
-      "ASP.NET Core",
-      "PostgreSQL",
       "Python",
       "Excel automation",
+      "Process improvement",
+      "Workflow optimisation",
+      "Data pipelines",
     ],
   },
   {
@@ -63,149 +63,173 @@ export const projects = [
     number: "01",
     slug: "atlasbank-distributed-data-platform",
     title: "AtlasBank Distributed Data Platform",
-    category: "Financial Data Engineering",
+    category: "Financial data engineering",
     cardLabel: "Distributed data platform",
     description:
-      "A completed synthetic financial data platform for transaction ingestion, validation, reconciliation and traceable reporting.",
+      "A synthetic transaction-processing platform designed to demonstrate reliable ingestion, validation, idempotent persistence and multi-currency reconciliation.",
     accent: "blue",
-    repository:
-      "https://github.com/obakengshepherd/ATLASBANK-DISTRIBUTED-DATA-PLATFORM",
     status: {
-      label: "Completed",
-      state: "completed",
+      label: "Accepted",
+      state: "accepted",
       detail:
-        "The four-phase implementation is complete. AtlasBank uses synthetic financial data and is not a production banking or payment settlement system.",
+        "Foundation architecture and documentation are accepted; application implementation has not started.",
     },
-    stage: "Four-phase implementation complete",
-    nextMilestone: "None",
+    stage: "Foundation architecture & documentation",
+    nextMilestone:
+      "Application structure, configuration & database connectivity",
     caseStudy: {
       context:
-        "AtlasBank is a synthetic financial data engineering demonstrator built to show how transaction information can move from receipt to reconciliation and reporting with clear, traceable outcomes.",
+        "AtlasBank is a synthetic financial transaction-processing demonstrator. It is intended to show how records move through ingestion, validation, persistence and reconciliation while preserving traceable processing outcomes.",
       challenge:
-        "Financial transaction information must be received, validated, stored and reconciled reliably. Duplicate records, conflicting information and inconsistent transaction data can undermine reporting accuracy and data integrity.",
+        "Transaction pipelines must handle repeat submissions and invalid or conflicting data without losing the ability to explain what happened. Reconciliation also needs to account for multiple currencies and produce outcomes that can be audited.",
       approach:
-        "AtlasBank implements the workflow Receive -> Validate -> Store -> Reconcile -> Report with a C# and ASP.NET Core application backed by PostgreSQL. HTTP batches are validated and stored atomically, source-scoped transaction identities control duplicate handling, independent reference records support reconciliation, and reporting summarizes matched totals by currency.",
+        "The intended design is a layered monolith with an ASP.NET Core service and PostgreSQL persistence. Processing will make validation explicit, use idempotent writes, distinguish duplicates, conflicts and rejections, and retain outcomes for reconciliation and audit review.",
       targetEndState:
-        "The delivered platform demonstrates dependable financial data engineering through database integrity, discrepancy classification, traceable reconciliation runs and read-only financial reporting. It provides a reproducible engineering example without claiming real banking integrations or settlement capability.",
+        "A reproducible transaction-processing platform that demonstrates how synthetic financial records move through the complete processing lifecycle, with explainable and traceable outcomes.",
       technicalDirection:
-        "The implementation uses C# on .NET 10, ASP.NET Core, PostgreSQL, Npgsql, Dapper and DbUp. xUnit provides automated verification, while Docker Compose supports a local PostgreSQL environment.",
+        "The proposed implementation uses a layered C# / .NET 10 LTS application. The technologies below describe the intended direction, not completed implementation.",
       tools: [
-        { name: "C# / .NET 10", state: "Implemented" },
-        { name: "ASP.NET Core", state: "Implemented" },
-        { name: "PostgreSQL / Npgsql", state: "Implemented" },
-        { name: "Dapper / DbUp", state: "Implemented" },
-        { name: "xUnit automated tests", state: "Implemented" },
-        { name: "Docker Compose", state: "Implemented" },
-        { name: "Atomic persistence & duplicate handling", state: "Implemented" },
-        { name: "Reconciliation & reporting", state: "Implemented" },
+        { name: "Layered monolith architecture", state: "Planned" },
+        { name: "C# / .NET 10 LTS", state: "Planned" },
+        { name: "ASP.NET Core", state: "Planned" },
+        { name: "PostgreSQL", state: "Planned" },
+        { name: "Npgsql", state: "Planned" },
+        { name: "Dapper", state: "Planned" },
+        { name: "xUnit", state: "Planned" },
+        { name: "Docker Compose", state: "Planned" },
+        { name: "Idempotent persistence & exception handling", state: "Planned" },
+        { name: "Multi-currency reconciliation", state: "Planned" },
       ],
       deliverables: [
-        "HTTP transaction batch ingestion and input validation",
-        "Source-scoped duplicate handling and database integrity enforcement",
-        "Independent reference transaction management",
-        "Matched, discrepant and unmatched reconciliation outcomes",
-        "Traceable reconciliation results and currency-grouped reports",
-        "Health, readiness and automated test coverage",
+        "Transaction ingestion and validation workflow",
+        "Idempotent persistence with duplicate, conflict and rejection outcomes",
+        "Multi-currency reconciliation and reporting",
+        "Automated tests, audit evidence and implementation documentation",
       ],
       trajectory: [
         {
-          title: "Foundation and transaction ingestion",
-          detail: "Established the ASP.NET Core structure and HTTP batch ingestion workflow.",
-          state: "Completed",
+          title: "Foundation architecture and documentation",
+          detail:
+            "The initial architecture and project documentation are accepted.",
+          state: "Accepted",
         },
         {
-          title: "Validation and database integrity",
-          detail: "Added transaction validation, atomic persistence, duplicate handling and PostgreSQL integrity rules.",
-          state: "Completed",
+          title:
+            "Application structure, configuration and database connectivity",
+          detail:
+            "Set up the application foundation and verify database connectivity.",
+          state: "Next",
         },
         {
-          title: "Reconciliation and reporting",
-          detail: "Connected independent reference data to discrepancy classification and currency-grouped reporting.",
-          state: "Completed",
+          title: "Transaction ingestion and validation",
+          detail: "Implement the transaction intake and validation flow.",
+          state: "Planned",
         },
         {
-          title: "Test coverage and delivery readiness",
-          detail: "Completed automated verification, build validation and documented local setup.",
-          state: "Completed",
+          title: "Idempotent persistence and exception handling",
+          detail:
+            "Handle duplicate, conflicting and rejected transactions explicitly.",
+          state: "Planned",
+        },
+        {
+          title: "Multi-currency reconciliation and reporting",
+          detail:
+            "Reconcile supported currencies and present processing outcomes.",
+          state: "Planned",
+        },
+        {
+          title: "Automated testing and audit evidence",
+          detail:
+            "Verify behavior and document the demonstrator's evidence and limits.",
+          state: "Planned",
         },
       ],
       scopeNote:
-        "Uses synthetic financial data. This is an engineering demonstrator, not a production banking or payment settlement system.",
+        "Uses synthetic financial data. This is an engineering demonstrator, not a production banking platform.",
     },
   },
   {
     number: "02",
     slug: "sentinel-trusted-risk-compliance-data-platform",
     title: "Sentinel Trusted Risk & Compliance Data Platform",
-    category: "Financial Data Governance & Risk",
+    category: "Data governance & risk",
     cardLabel: "Trusted risk & compliance data",
     description:
-      "A completed synthetic platform for governed risk information, investigations, evidence and structured human review.",
+      "A synthetic, traceable workflow for data provenance, quality, governance, risk indicators, alerts, investigations and outcomes.",
     accent: "teal",
-    repository:
-      "https://github.com/obakengshepherd/SENTINEL-TRUSTED-RISK-COMPLIANCE-DATA-PLATFORM",
     status: {
-      label: "Completed",
-      state: "completed",
+      label: "Accepted",
+      state: "accepted",
       detail:
-        "Core database-backed workflows and the investigation review interface are implemented. Editing and deletion are not included.",
+        "Foundation architecture and documentation are accepted; database and domain implementation has not started.",
     },
-    stage: "Core platform implementation complete",
-    nextMilestone: "None",
+    stage: "Foundation architecture & documentation",
+    nextMilestone: "Database and domain implementation",
     caseStudy: {
       context:
-        "Sentinel is a synthetic risk and compliance data platform designed to make source information, risk indicators, alerts, investigations, evidence and review outcomes understandable and traceable.",
+        "Sentinel is a synthetic risk and compliance data platform intended to make the history of a record reconstructable, from its origin and validation through risk identification, investigation and outcome.",
       challenge:
-        "Financial risk and compliance information needs more than storage. Its origin, quality, associated risks, investigation history, supporting evidence and review outcomes must remain reconstructable and available for human review.",
+        "Trustworthy risk workflows need evidence of where data came from, how it was checked, and how a concern was handled. Risk indicators, alerts, investigations and outcomes are distinct concepts and should not be collapsed into one status.",
       approach:
-        "Sentinel separates Source Systems, Risk Indicators, Alerts, Investigations, Evidence and Review Outcomes within a PostgreSQL-backed C# application. ASP.NET Core Razor Pages provide database-backed management and review workflows, while FluentMigrator maintains the schema and the application provides a clear create-and-view review model.",
+        "The intended modular architecture uses SQL Server 2022 and separates provenance, lineage, quality and governance controls from risk indicators, alerts, investigations and their outcomes. Audit history will support reconstruction of the workflow.",
       targetEndState:
-        "The delivered platform demonstrates governed risk information management, source-system tracking, investigation traceability and structured human review. It does not make autonomous decisions and does not claim regulatory certification or production deployment.",
+        "A demonstrator in which the origin, validation, risk identification, investigation and final outcome for a synthetic record can be traced and reviewed.",
       technicalDirection:
-        "The implementation uses C# on .NET 10, ASP.NET Core Razor Pages, PostgreSQL, Npgsql and FluentMigrator. Database-backed tests verify application behaviour and data integrity.",
+        "The proposed direction is a modular application backed by SQL Server 2022. These technologies and modules are planned; no implementation is claimed.",
       tools: [
-        { name: "C# / .NET 10", state: "Implemented" },
-        { name: "ASP.NET Core Razor Pages", state: "Implemented" },
-        { name: "PostgreSQL / Npgsql", state: "Implemented" },
-        { name: "FluentMigrator", state: "Implemented" },
-        { name: "Source & indicator management", state: "Implemented" },
-        { name: "Alerts & investigations", state: "Implemented" },
-        { name: "Evidence & review outcomes", state: "Implemented" },
-        { name: "Database-backed verification", state: "Implemented" },
+        { name: "Modular architecture", state: "Planned" },
+        { name: "SQL Server 2022", state: "Planned" },
+        { name: "Data provenance & lineage", state: "Planned" },
+        { name: "Quality & governance controls", state: "Planned" },
+        { name: "Risk indicators", state: "Planned" },
+        { name: "Alerts & investigations", state: "Planned" },
+        { name: "Outcomes & audit history", state: "Planned" },
       ],
       deliverables: [
-        "Source-system management and retrieval",
-        "Risk-indicator management and retrieval",
-        "Alert retrieval and structured review",
-        "Investigation creation and retrieval",
-        "Evidence recording and retrieval",
-        "Review outcome recording and retrieval",
-        "Investigation list/detail and review forms",
+        "Data ingestion, validation and provenance records",
+        "Lineage, quality and governance controls",
+        "Distinct risk indicators, alerts and investigations",
+        "Recorded outcomes, audit history and verification",
       ],
       trajectory: [
         {
-          title: "Database and domain foundation",
-          detail: "Established six PostgreSQL-backed concepts: source systems, indicators, alerts, investigations, evidence and outcomes.",
-          state: "Completed",
+          title: "Foundation architecture and documentation",
+          detail:
+            "The initial architecture and project documentation are accepted.",
+          state: "Accepted",
         },
         {
-          title: "Management and retrieval workflows",
-          detail: "Implemented source-system, risk-indicator and alert management and retrieval.",
-          state: "Completed",
+          title: "Database and domain implementation",
+          detail: "Establish the data model and core domain concepts.",
+          state: "Next",
         },
         {
-          title: "Investigation and evidence handling",
-          detail: "Implemented investigation creation/retrieval and evidence recording/retrieval.",
-          state: "Completed",
+          title: "Data ingestion, validation and provenance",
+          detail:
+            "Capture synthetic data with its source and validation history.",
+          state: "Planned",
         },
         {
-          title: "Review interface and verification",
-          detail: "Delivered investigation and review pages plus database-backed application verification.",
-          state: "Completed",
+          title: "Lineage, quality and governance controls",
+          detail:
+            "Make record movement, quality checks and governance visible.",
+          state: "Planned",
+        },
+        {
+          title: "Risk indicators, alerts and investigations",
+          detail:
+            "Represent indicators, alerts and investigations as separate stages.",
+          state: "Planned",
+        },
+        {
+          title: "Outcomes, audit history and verification",
+          detail:
+            "Record final outcomes and verify that the history is reconstructable.",
+          state: "Planned",
         },
       ],
       scopeNote:
-        "Uses synthetic data and create-and-view workflows. Editing and deletion are not implemented. Sentinel does not make autonomous risk decisions, claim regulatory certification or represent a production deployment.",
+        "Uses synthetic data and demonstrative workflows. It does not claim regulatory certification, production fraud-detection accuracy or production deployment.",
     },
   },
   {
